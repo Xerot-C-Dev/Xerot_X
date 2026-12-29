@@ -123,15 +123,6 @@ export default function AboutPage() {
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
-                <a
-                  href="https://github.com/zenx-security"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-[#101418] border border-[#242B2E] text-[#929B9E] hover:text-[#B7FF3C] transition-colors"
-                  aria-label="GitHub"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
                 <Link
                   href="/contact"
                   className="p-2 rounded-lg bg-[#101418] border border-[#242B2E] text-[#929B9E] hover:text-[#B7FF3C] transition-colors"
@@ -174,7 +165,7 @@ export default function AboutPage() {
             Let&apos;s Strengthen Your Digital Posture
           </h2>
           <p className="text-xs sm:text-sm text-[#929B9E] max-w-md mx-auto">
-            Discuss your security goals, schedule a technical consultation, or scope an assessment.
+            Discuss your security goals, arrange a technical consultation by enquiry and reply, or scope an assessment.
           </p>
           <div className="pt-2 flex justify-center gap-4">
             <Link href="/contact" className="btn-secondary text-xs py-2.5 px-6">

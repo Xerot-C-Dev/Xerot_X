@@ -47,7 +47,7 @@ export default function ServicesPage() {
                     <div className="w-12 h-12 rounded-xl bg-[#101418] border border-[#242B2E] flex items-center justify-center">
                       <Icon className="w-6 h-6 text-[#B7FF3C]" />
                     </div>
-                    <Badge variant="neutral">{service.deliverables.length} Deliverables</Badge>
+                    <Badge variant="neutral">{service.features.slice(0, 4).length} Key Highlights • {service.deliverables.length} Deliverables</Badge>
                   </div>
 
                   <h2 className="text-2xl font-heading font-bold text-[#F4F7F4]">
@@ -99,10 +99,10 @@ export default function ServicesPage() {
           <div className="space-y-2">
             <Badge variant="emerald">STANDARD OPERATING PROCEDURE</Badge>
             <h2 className="text-2xl font-heading font-bold text-[#F4F7F4]">
-              Transparent, Zero-Downtime Engagement Lifecycle
+              Transparent, Low-Impact Engagement Lifecycle
             </h2>
             <p className="text-xs sm:text-sm text-[#929B9E] max-w-2xl leading-relaxed">
-              Every security engagement with ZenX Security begins with explicit written consent, mutual non-disclosure agreements, and authorized rules of engagement.
+              Every security engagement with ZenX Security begins with explicit legal ownership or verified written authorization, mutual non-disclosure agreements, and signed Rules of Engagement.
             </p>
           </div>
 
@@ -116,8 +116,8 @@ export default function ServicesPage() {
               <p className="text-[11px] text-[#929B9E]">Defined testing boundaries, excluded assets, and contact hotlines.</p>
             </div>
             <div className="p-4 rounded-lg bg-[#14191C] border border-[#242B2E] space-y-1">
-              <span className="text-[#FF5F65] font-bold">3. Zero Disruption</span>
-              <p className="text-[11px] text-[#929B9E]">Carefully crafted manual probing designed to prevent denial of service.</p>
+              <span className="text-[#FF5F65] font-bold">3. Disruption Prevention</span>
+              <p className="text-[11px] text-[#929B9E]">Controlled manual probing designed to minimize risk of service disruption.</p>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { Badge } from '@/components/Badge';
 import { ContactForm } from '@/components/ContactForm';
@@ -112,7 +112,15 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <ContactForm />
+            <Suspense
+              fallback={
+                <div className="py-8 text-center text-xs font-mono text-[#929B9E]">
+                  Loading contact form...
+                </div>
+              }
+            >
+              <ContactForm />
+            </Suspense>
           </div>
         </div>
       </div>

@@ -35,7 +35,7 @@ export default function HomePage() {
       desc: 'Assess web applications for OWASP Top 10 flaws, authentication issues, authorization flaws, insecure configurations, and business logic flaws within agreed scope.',
       icon: Globe,
       link: '/services/web-application-security',
-      requestQuery: 'Web Application Security',
+      requestQuery: 'Web Application Penetration Testing',
     },
     {
       index: '02',
@@ -43,14 +43,14 @@ export default function HomePage() {
       desc: 'Review network exposure, configurations, reachable services, and perimeter security weaknesses within an explicitly authorized environment.',
       icon: Network,
       link: '/services/network-security',
-      requestQuery: 'Network Security',
+      requestQuery: 'Network Security Assessment',
     },
     {
       index: '03',
       title: 'Vulnerability Assessment',
       desc: 'Methodically identify, prioritize, document, and explain technical vulnerabilities, CVE exposures, and realistic remediation steps.',
       icon: Search,
-      link: '/services/penetration-testing',
+      link: '/services/penetration-testing#vulnerability-assessment',
       requestQuery: 'Vulnerability Assessment',
     },
     {
@@ -59,15 +59,15 @@ export default function HomePage() {
       desc: 'Help businesses understand their security risks, security practices, infrastructure architecture, and prioritized security roadmap.',
       icon: Compass,
       link: '/services/security-consulting',
-      requestQuery: 'Security Consulting',
+      requestQuery: 'Security Consulting & Advisory',
     },
     {
       index: '05',
       title: 'Website Security & Hardening',
       desc: 'Improve website configurations, HTTP security headers, access controls, software hygiene, backup practices, and basic defensive security posture.',
       icon: Lock,
-      link: '/services/web-application-security',
-      requestQuery: 'Website Hardening',
+      link: '/services/web-application-security#website-hardening',
+      requestQuery: 'Website Security & Hardening',
     },
     {
       index: '06',
@@ -75,7 +75,7 @@ export default function HomePage() {
       desc: 'Provide legitimate technical support, operating system troubleshooting, workstation setup, configuration assistance, and basic digital infrastructure support.',
       icon: Wrench,
       link: '/services/it-support',
-      requestQuery: 'IT Support',
+      requestQuery: 'IT Support & Technical Services',
     },
   ];
 

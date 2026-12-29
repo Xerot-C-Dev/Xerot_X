@@ -176,9 +176,13 @@ export const labProjectsData: ProjectItem[] = [
     title: "Web Application Security Assessment in a Controlled Lab",
     category: "Web Security",
     summary: "Simulated penetration test of a multi-tier vulnerable e-commerce application in an isolated environment, uncovering IDOR, SQL injection, and JWT signature flaws.",
-    content: "This project showcases a complete penetration test conducted in a sandboxed Docker environment mimicking modern microservices. Key focus areas included examining broken object-level authorization (BOLA/IDOR) in customer order endpoints, exploiting second-order SQL injection, and evaluating JWT authentication flaws. All vulnerabilities were documented with CVSS scores, impact statements, and verified remediation patches.",
+    content: "This project showcases a complete penetration test conducted in a sandboxed Docker environment mimicking modern microservices. Key focus areas included examining broken object-level authorization (BOLA/IDOR) in customer order endpoints, exploiting second-order SQL injection, and evaluating JWT authentication flaws. All vulnerabilities were documented with CVSS v3.1 scores, impact statements, and verified remediation patches.",
     technologies: ["Burp Suite Professional", "Docker", "Python", "OWASP Juice Shop", "Postman", "Linux"],
-    githubUrl: "https://github.com/zenx-security/web-sec-lab-demo",
+    researchOutcomes: [
+      "Documented IDOR/BOLA flaw allowing authenticated cross-tenant access to customer order histories.",
+      "Reproduced second-order SQL injection inside the lab invoice search endpoint and verified parameterized query remediation.",
+      "Identified weak JWT algorithm validation (`none` / symmetric secret reuse) and enforced strict RS256 verification.",
+    ],
     isLabProject: true,
     published: true,
     date: "2024-10-15"
@@ -188,10 +192,14 @@ export const labProjectsData: ProjectItem[] = [
     slug: "network-discovery-exposure-analysis",
     title: "Network Discovery and Exposure Analysis",
     category: "Network Security",
-    summary: "Comprehensive reconnaissance and exposure audit across a virtualized enterprise network topology with segmentations, DMZ, and internal domain services.",
-    content: "Designed and deployed a virtualized network lab spanning multiple subnets, DMZs, and Active Directory domains. Performed stealth SYN scans, banner grabbing, service fingerprinting, and protocol enumeration to evaluate exposure. Mapped reachable attack paths and authored firewall ingress/egress filtering rules to reduce unnecessary attack surface by 70%.",
+    summary: "Comprehensive reconnaissance and exposure audit across a virtualized enterprise network topology with segmentation, DMZ, and internal domain services.",
+    content: "Designed and deployed a virtualized network lab spanning multiple subnets, DMZs, and Active Directory domains. Performed stealth SYN scans, banner grabbing, service fingerprinting, and protocol enumeration to evaluate exposure. Mapped reachable attack paths and authored firewall ingress/egress filtering rules to reduce unnecessary exposed ports in the lab topology.",
     technologies: ["Nmap", "Wireshark", "pfSense", "GNS3", "Python Scapy", "Bash"],
-    githubUrl: "https://github.com/zenx-security/network-exposure-audit",
+    researchOutcomes: [
+      "Mapped exposed TCP/UDP services across 3 virtualized VLANs (DMZ, Corporate, Management).",
+      "Eliminated unnecessary lateral movement paths by isolating database ports strictly inside private subnets.",
+      "Authored pfSense ingress/egress baseline rules and validated them with repeatable Nmap discovery scans.",
+    ],
     isLabProject: true,
     published: true,
     date: "2024-09-20"
@@ -204,7 +212,11 @@ export const labProjectsData: ProjectItem[] = [
     summary: "Automated Ansible playbooks and Bash audit scripts enforcing CIS Benchmarks, SSH key hardening, UFW rules, and fail2ban configuration on Ubuntu/Debian.",
     content: "Created a reproducible security baseline for cloud Linux servers. The toolkit implements strict SSH configurations, disables root login, enforces unprivileged sudo timeouts, configures automated security patch updates, sets up UFW firewalls with rate-limiting, and integrates Fail2Ban log monitoring against brute-force attempts.",
     technologies: ["Ansible", "Bash", "Linux (Ubuntu/Debian)", "CIS Benchmarks", "UFW", "Fail2Ban"],
-    githubUrl: "https://github.com/zenx-security/linux-hardening-playbooks",
+    researchOutcomes: [
+      "Automated SSH hardening (key-only auth, root login disabled, modern ciphers) via idempotent Ansible roles.",
+      "Deployed UFW default-deny firewall policies and Fail2Ban jails for SSH brute-force protection.",
+      "Produced repeatable Bash compliance audit scripts aligned with CIS Ubuntu Linux Benchmark controls.",
+    ],
     isLabProject: true,
     published: true,
     date: "2024-08-12"
@@ -215,9 +227,13 @@ export const labProjectsData: ProjectItem[] = [
     title: "Python-Based Defensive Security Utility",
     category: "Python",
     summary: "Lightweight monitoring agent that inspects critical system file hashes, monitors active listening sockets, and alerts on anomalous daemon spawns.",
-    content: "Engineered a modular Python tool designed for small server environments. It periodically verifies critical binary and configuration hashes against a cryptographic baseline, monitors `/proc` and `netstat` for newly opened listener ports, and formats security telemetry into structured JSON logs for SIEM ingestion.",
+    content: "Engineered a modular Python tool designed for small server environments. It periodically verifies critical binary and configuration SHA-256 hashes against a cryptographic baseline and monitors `/proc` and `netstat` for newly opened listener ports. For anomalous daemon-spawn alerting, the agent polls `/proc` process metadata (PID, parent PID, executable path, and command line) at a configurable interval, compares newly spawned background processes against an approved daemon allowlist, and immediately emits structured JSON alert events (with timestamp, severity, PID, and parent context) to syslog/webhook sinks for SIEM ingestion.",
     technologies: ["Python 3", "Socket Programming", "Hashlib", "Logging", "Linux API"],
-    githubUrl: "https://github.com/zenx-security/py-host-monitor",
+    researchOutcomes: [
+      "Implemented SHA-256 file integrity verification across critical Linux configuration directories (`/etc/ssh`, `/etc/nginx`).",
+      "Added `/proc` and listening-socket diffing to detect unauthorized newly bound TCP/UDP ports.",
+      "Built daemon-spawn alerting that flags unexpected background processes not matching the host allowlist as structured JSON events.",
+    ],
     isLabProject: true,
     published: true,
     date: "2024-07-28"
@@ -228,9 +244,13 @@ export const labProjectsData: ProjectItem[] = [
     title: "Security Assessment Report Demonstration",
     category: "Research",
     summary: "Standardized technical reporting template and sanitized sample deliverables adhering to professional consulting standards.",
-    content: "A comprehensive reference deliverable illustrating ZenX Security's reporting standard. Includes executive risk dashboards, vulnerability narratives, CVSS v3.1 metric vectors, high-fidelity proof-of-concept steps, business impact analysis, and developer-oriented code fix examples.",
+    content: "A comprehensive reference deliverable illustrating ZenX Security's reporting standard. Includes executive risk dashboards, vulnerability narratives, CVSS v3.1 metric vectors, controlled proof-of-concept steps, business impact analysis, and developer-oriented code fix examples.",
     technologies: ["Markdown", "LaTeX", "PDF Generation", "CVSS Framework", "OWASP ASVS"],
-    githubUrl: "https://github.com/zenx-security/sample-security-report",
+    researchOutcomes: [
+      "Standardized executive risk summaries paired with technical CVSS v3.1 base-score vectors.",
+      "Designed printable HTML/PDF templates preserving proof-of-concept clarity and code remediation snippets.",
+      "Defined consistent lab-only disclaimer framing to separate educational demos from client engagements.",
+    ],
     isLabProject: true,
     published: true,
     date: "2024-06-18"
@@ -240,10 +260,14 @@ export const labProjectsData: ProjectItem[] = [
     slug: "owasp-vulnerability-demonstration-remediation",
     title: "OWASP Vulnerability Demonstration & Remediation",
     category: "Web Security",
-    summary: "Hands-on code laboratory demonstrating before-and-after code samples for SQLi, XSS, CSRF, and Broken Access Control with remediation explanations.",
-    content: "An educational repository containing paired examples of insecure Node.js/Express and Python/Flask code alongside their hardened equivalents. Highlights the difference between cosmetic client-side validation and robust server-side parameterized queries, CSP headers, and RBAC middleware.",
-    technologies: ["Node.js", "Express", "Python", "SQLite", "Security Headers", "OWASP"],
-    githubUrl: "https://github.com/zenx-security/owasp-code-remediation",
+    summary: "Hands-on code laboratory demonstrating before-and-after code samples for SQLi, XSS (including CSP nonces), CSRF, token entropy, WAF edge cases, and Broken Access Control.",
+    content: "An educational lab repository containing paired examples of insecure Node.js/Express and Python/Flask code alongside their hardened equivalents. Demonstrates SQL Injection fixes using parameterized queries, Stored/DOM XSS mitigation via contextual output encoding and per-request CSP nonces, CSRF prevention using synchronizer tokens and SameSite cookies, session token entropy evaluation, WAF bypass edge-case benchmarking, and RBAC middleware enforcing server-side ownership checks.",
+    technologies: ["Node.js", "Express", "Python", "SQLite", "Security Headers", "CSP Nonces", "OWASP"],
+    researchOutcomes: [
+      "Built paired SQLi, XSS, CSRF, and Broken Access Control demos with before/after Node.js and Python patches.",
+      "Demonstrated CSP nonce enforcement against inline DOM XSS vectors and SameSite + CSRF token defenses against forged requests.",
+      "Benchmarked session token entropy checks and common WAF normalization bypass edge cases in an isolated lab.",
+    ],
     isLabProject: true,
     published: true,
     date: "2024-05-10"
@@ -257,7 +281,7 @@ export const academyCoursesData: CourseItem[] = [
     title: "Cybersecurity Fundamentals",
     level: "Foundational",
     duration: "4 Weeks (Self-Paced / Live Cohort)",
-    price: "₹3,999 / $49",
+    price: "₹3,999 / $48",
     description: "Build a rock-solid foundation in cybersecurity principles, common threat models, malware types, encryption basics, and essential defense mechanisms.",
     topics: [
       "The CIA Triad and Defense-in-Depth concepts",
@@ -274,14 +298,15 @@ export const academyCoursesData: CourseItem[] = [
     title: "Networking for Security Practitioners",
     level: "Beginner",
     duration: "4 Weeks",
-    price: "₹4,999 / $59",
+    price: "₹4,999 / $60",
     description: "Master the foundational networking architecture required for security analysis: IP addressing, subnetting, TCP/UDP handshakes, DNS, HTTP/S, and routing.",
     topics: [
       "OSI and TCP/IP Reference Models dissected",
       "IPv4 addressing, CIDR, and subnet calculation",
       "TCP 3-Way Handshake, UDP, and Port allocations",
       "DNS hierarchy, resolutions, and record types",
-      "Packet sniffing and protocol analysis using Wireshark"
+      "HTTP/S request/response flows, TLS basics, and headers",
+      "Routing fundamentals, gateways, NAT, and packet analysis with Wireshark"
     ],
     published: true
   },
@@ -291,7 +316,7 @@ export const academyCoursesData: CourseItem[] = [
     title: "Linux Command Line & System Security",
     level: "Beginner",
     duration: "3 Weeks",
-    price: "₹3,499 / $45",
+    price: "₹3,499 / $42",
     description: "Gain confidence operating in the Linux terminal. Master navigation, user management, file permissions, shell scripting, and basic server administration.",
     topics: [
       "Linux directory hierarchy and core filesystem commands",
@@ -308,7 +333,7 @@ export const academyCoursesData: CourseItem[] = [
     title: "Ethical Hacking & Assessment Methodologies",
     level: "Intermediate",
     duration: "6 Weeks",
-    price: "₹7,999 / $99",
+    price: "₹7,999 / $96",
     description: "Learn the core methodologies of ethical penetration testing in controlled laboratory environments, rules of engagement, reconnaissance, and vulnerability verification.",
     topics: [
       "Legal frameworks, authorization, and Rules of Engagement",
@@ -325,7 +350,7 @@ export const academyCoursesData: CourseItem[] = [
     title: "Python for Security & Automation",
     level: "Beginner",
     duration: "4 Weeks",
-    price: "₹5,499 / $69",
+    price: "₹5,499 / $66",
     description: "Learn to write custom Python scripts for security workflows: port scanners, log analyzers, automated header checkers, and defensive utilities.",
     topics: [
       "Python 3 essentials: data structures, functions, and modules",
@@ -421,7 +446,26 @@ A common misconception is equating an automated vulnerability scan with a penetr
 2. **Rules of Engagement & Legal Authorization:** Ensuring written authorization protects both parties.
 3. **Reconnaissance & Threat Modeling:** Understanding how the application or infrastructure is structured.
 4. **Active Testing & Exploitation:** Probing for logic flaws, injection points, and permission bypasses.
-5. **Remediation & Retesting:** Assisting developers in resolving weaknesses and verifying fixes.
+### 5. Remediation & Retesting
+Assisting developers in resolving weaknesses and verifying fixes.
+
+### When Does Your Organization Need a Penetration Test?
+
+Consider commissioning an authorized penetration test before or during these key milestones:
+
+- **Before a Major Product or API Launch:** Validate new authentication, payment, or multi-tenant logic before real customer data is exposed.
+- **After Significant Architecture Changes:** Migrations to cloud infrastructure, new identity providers, or major framework upgrades can introduce misconfigurations.
+- **When Required by Clients or Compliance:** Enterprise buyers, security questionnaires, and readiness frameworks often ask for periodic independent testing.
+- **Annually as Part of Ongoing Hygiene:** Even stable systems acquire new risks as dependencies age and attacker techniques evolve.
+
+### What Deliverables Should You Expect?
+
+A professional penetration test produces clear, actionable documentation for both leadership and engineering teams:
+
+- **Executive Summary:** Plain-language risk posture overview highlighting business impact and remediation priorities.
+- **Technical Findings Register:** Each verified issue scored with CVSS v3.1, affected assets, and step-by-step reproduction evidence.
+- **Developer Remediation Guidance:** Concrete code or configuration fixes—not just vague warnings—so engineers can patch efficiently.
+- **Remediation Retest Verification:** Follow-up verification confirming that critical and high-risk issues are properly closed.
 
 A quality penetration test does not stop at discovering a flaw; it explains the real business risk and provides unambiguous code or configuration fixes.
     `
@@ -550,7 +594,7 @@ export const sampleReportData = {
     version: "1.0 - Sanitized Demonstration",
     disclaimer: "SAMPLE REPORT — CONTROLLED LAB ENVIRONMENT — NOT A CLIENT ENGAGEMENT. Prepared strictly for demonstration purposes."
   },
-  executiveSummary: "ZenX Security conducted an authorized penetration test against the SampleCorp controlled lab environment between October 10 and October 14, 2024. The objective was to evaluate the security posture of the customer portal and API backend against modern attack vectors. The assessment identified 1 Critical, 2 High, 2 Medium, and 1 Low severity vulnerability. Crucially, an Insecure Direct Object Reference (IDOR) allowed unauthenticated access to customer order history, and an exposed admin debug endpoint permitted arbitrary server-side command execution in the staging container. Remediation recommendations and code snippets were provided to mitigate all identified risks.",
+  executiveSummary: "ZenX Security conducted an authorized penetration test against the SampleCorp controlled lab environment between October 10 and October 14, 2024. The objective was to evaluate the security posture of the customer portal and API backend against modern attack vectors. The assessment identified 1 Critical, 2 High, 2 Medium, 1 Low, and 2 Informational findings (8 total). Crucially, an Insecure Direct Object Reference (IDOR) allowed any authenticated user to access another customer's order history, and an exposed admin debug endpoint permitted arbitrary server-side command execution in the staging container. Remediation recommendations and developer code snippets are provided for each finding.",
   riskMetrics: [
     { severity: "Critical", count: 1, color: "#FF5F65" },
     { severity: "High", count: 2, color: "#FF8E3C" },
@@ -569,19 +613,21 @@ export const sampleReportData = {
       description: "An internal diagnostic endpoint left enabled in the production build permitted execution of arbitrary system commands through an unvalidated 'ping_target' parameter without requiring authentication.",
       impact: "Complete compromise of the underlying container host, potential lateral movement to adjacent internal services, and unauthorized access to application secrets.",
       evidence: "POST /api/v1/internal/debug HTTP/1.1\nHost: lab.samplecorp.local\nContent-Type: application/json\n\n{\"ping_target\": \"127.0.0.1; whoami\"}\n\nResponse:\nHTTP/1.1 200 OK\nroot\nuid=0(root) gid=0(root)",
-      remediation: "Disable or remove all debug and telemetry endpoints from production deployments. Use strict input validation and avoid calling OS shell functions directly."
+      remediation: "Disable or remove all debug and telemetry endpoints from production deployments. Use strict allowlist validation and avoid calling OS shell functions directly.",
+      codeFix: "// Remove debug route in production and avoid shell execution\nif (process.env.NODE_ENV !== 'production') {\n  app.post('/api/v1/internal/debug', requireAdmin, (req, res) => {\n    const host = String(req.body.ping_target || '');\n    if (!/^[a-zA-Z0-9.-]+$/.test(host)) {\n      return res.status(400).json({ error: 'Invalid host format' });\n    }\n    // Use execFile with strict argument array (no shell interpolation)\n    execFile('/bin/ping', ['-c', '1', host], (err, stdout) => {\n      if (err) return res.status(502).json({ error: 'Ping failed' });\n      res.json({ output: stdout });\n    });\n  });\n}"
     },
     {
       id: "VULN-02",
       title: "Broken Object-Level Authorization (IDOR) in Order Retrieval API",
       severity: "High",
-      cvssScore: "8.6 (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N)",
+      cvssScore: "7.7 (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N)",
       category: "A01: Broken Access Control",
       affectedAsset: "https://lab.samplecorp.local/api/v1/orders/{orderId}",
-      description: "The order retrieval API failed to verify whether the requesting user owned the requested order object ID, allowing any authenticated user to enumerate and download sensitive billing records of all other customers.",
-      impact: "Mass unauthorized disclosure of Personally Identifiable Information (PII) including full names, physical addresses, order items, and partial credit card tokens.",
+      description: "The order retrieval API failed to verify whether the requesting authenticated user owned the requested order object ID, allowing any authenticated user to enumerate and download sensitive billing records of other customers.",
+      impact: "Mass unauthorized disclosure of Personally Identifiable Information (PII) including full names, physical addresses, order items, and partial credit card tokens across tenant accounts.",
       evidence: "GET /api/v1/orders/10492 HTTP/1.1\nAuthorization: Bearer <Attacker_Token>\n\nHTTP/1.1 200 OK\n{\"orderId\": 10492, \"customer\": \"victim@example.com\", \"amount\": 420.00, \"address\": \"...\"}",
-      remediation: "Implement strict server-side authorization checks verifying that 'session.userId === order.ownerId' prior to returning query results."
+      remediation: "Implement strict server-side authorization checks verifying that 'session.userId === order.ownerId' prior to returning query results.",
+      codeFix: "// Scope database query to the authenticated user's ID\napp.get('/api/v1/orders/:orderId', requireAuth, async (req, res) => {\n  const order = await db.orders.findFirst({\n    where: {\n      id: req.params.orderId,\n      ownerId: req.session.userId, // Enforce ownership on server\n    },\n  });\n  if (!order) return res.status(404).json({ error: 'Order not found' });\n  return res.json(order);\n});"
     },
     {
       id: "VULN-03",
@@ -590,10 +636,76 @@ export const sampleReportData = {
       cvssScore: "5.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N)",
       category: "A07: Identification and Authentication Failures",
       affectedAsset: "https://lab.samplecorp.local/api/v1/auth/forgot-password",
-      description: "The password recovery initiation endpoint lacks request throttling and CAPTCHA validation, allowing an attacker to submit thousands of automated requests.",
-      impact: "Denial of service on email dispatch infrastructure, user inbox flooding, and user enumeration based on differential response timings.",
-      evidence: "500 sequential POST requests to /api/v1/auth/forgot-password were accepted within 3 seconds without HTTP 429 Too Many Requests response.",
-      remediation: "Apply IP and account-level rate limiting (e.g., maximum 5 reset requests per hour per account/IP) and implement cloud turnstile / CAPTCHA protections."
+      description: "The password recovery initiation endpoint lacks request throttling and bot verification, allowing repeated automated requests without back-off or HTTP 429 enforcement.",
+      impact: "Potential abuse of email dispatch infrastructure, user inbox flooding, and account enumeration via differential responses.",
+      evidence: "// Controlled sandbox test (low-volume, spaced to prevent DoS)\n// Sent 12 paced POST requests over 10 seconds to isolated lab host\nPOST /api/v1/auth/forgot-password HTTP/1.1\nHost: lab.samplecorp.local\n\nObserved: 12/12 returned HTTP 200 OK\nMissing headers: X-RateLimit-Limit, Retry-After\nExpected after threshold: HTTP 429 Too Many Requests",
+      remediation: "Apply IP and account-level rate limiting (e.g., maximum 5 reset requests per hour per account/IP) with neutral responses and bot protection.",
+      codeFix: "// Express rate-limiter middleware for password reset\nimport rateLimit from 'express-rate-limit';\n\nconst resetLimiter = rateLimit({\n  windowMs: 60 * 60 * 1000, // 1 hour\n  max: 5,\n  standardHeaders: true,\n  message: { error: 'Too many reset requests. Please try again later.' },\n});\n\napp.post('/api/v1/auth/forgot-password', resetLimiter, handleReset);"
+    },
+    {
+      id: "VULN-04",
+      title: "Exposed JavaScript Source Maps with Staging API Keys",
+      severity: "High",
+      cvssScore: "7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N)",
+      category: "A02: Cryptographic Failures",
+      affectedAsset: "https://lab.samplecorp.local/static/app.bundle.js.map",
+      description: "Production build artifacts exposed `.js.map` source map files containing unminified client source code and hardcoded staging service tokens in the isolated lab environment.",
+      impact: "Allows unauthenticated attackers to inspect internal application logic, hidden admin routes, and embedded credentials.",
+      evidence: "GET /static/app.bundle.js.map HTTP/1.1\nHost: lab.samplecorp.local\n\nHTTP/1.1 200 OK\n{\"version\":3,\"sources\":[\"src/config/staging.ts\"],\"sourcesContent\":[\"export const API_KEY = 'demo-staging-key-redacted'\"]}",
+      remediation: "Disable public source map generation in production builds and rotate any exposed tokens, moving secrets strictly to server-side environment variables.",
+      codeFix: "// next.config.mjs\nconst nextConfig = {\n  productionBrowserSourceMaps: false,\n};\nexport default nextConfig;"
+    },
+    {
+      id: "VULN-05",
+      title: "Stored Cross-Site Scripting (XSS) in Support Ticket Notes",
+      severity: "Medium",
+      cvssScore: "5.4 (CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N)",
+      category: "A03: Injection",
+      affectedAsset: "https://lab.samplecorp.local/portal/tickets/{id}",
+      description: "HTML submitted inside the support ticket comment field was rendered directly into the DOM without escaping or sanitization, executing inline script tags when reviewed by another user.",
+      impact: "An authenticated attacker could execute scripts inside a support staff member's browser session within the affected origin.",
+      evidence: "POST /api/v1/tickets/88/notes HTTP/1.1\nContent-Type: application/json\n\n{\"body\": \"<img src=x onerror=alert('lab-xss')>\"}\n\nResponse: Script executed on ticket detail view.",
+      remediation: "Render untrusted user input as escaped plain text, sanitize rich HTML with DOMPurify, and enforce a strict Content-Security-Policy.",
+      codeFix: "// Escape HTML by default (React) or sanitize rich HTML\nimport DOMPurify from 'dompurify';\n\nconst safeHtml = DOMPurify.sanitize(note.body, {\n  ALLOWED_TAGS: ['b', 'i', 'p', 'br'],\n  ALLOWED_ATTR: [],\n});"
+    },
+    {
+      id: "VULN-06",
+      title: "Missing Anti-Clickjacking and Referrer-Policy Headers",
+      severity: "Low",
+      cvssScore: "3.7 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N)",
+      category: "A05: Security Misconfiguration",
+      affectedAsset: "https://lab.samplecorp.local/",
+      description: "HTTP responses from the lab portal omitted `X-Frame-Options` / `frame-ancestors` and `Referrer-Policy`, weakening browser-level defenses against UI redressing and referrer URL leakage.",
+      impact: "Pages could be framed by malicious sites or leak sensitive query strings to third-party origins via the Referer header.",
+      evidence: "HEAD / HTTP/1.1\nHost: lab.samplecorp.local\n\nHTTP/1.1 200 OK\n(Missing: X-Frame-Options, Referrer-Policy, X-Content-Type-Options)",
+      remediation: "Configure defensive HTTP response headers at the reverse proxy or application framework layer.",
+      codeFix: "# Nginx defensive header configuration\nadd_header X-Frame-Options \"DENY\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header Referrer-Policy \"strict-origin-when-cross-origin\" always;\nadd_header Content-Security-Policy \"frame-ancestors 'none';\" always;"
+    },
+    {
+      id: "VULN-07",
+      title: "Verbose Server Version Banner Exposed",
+      severity: "Informational",
+      cvssScore: "0.0 (Informational — Best Practice)",
+      category: "A05: Security Misconfiguration",
+      affectedAsset: "https://lab.samplecorp.local/",
+      description: "The HTTP `Server` response header disclosed the exact web server software and version (`nginx/1.24.0`), aiding passive fingerprinting.",
+      impact: "No direct exploitability on its own, but simplifies automated reconnaissance for version-specific CVEs.",
+      evidence: "HEAD / HTTP/1.1\nHost: lab.samplecorp.local\n\nHTTP/1.1 200 OK\nServer: nginx/1.24.0",
+      remediation: "Disable server token disclosure in Nginx and disable framework `X-Powered-By` headers.",
+      codeFix: "# /etc/nginx/nginx.conf\nhttp {\n  server_tokens off;\n}"
+    },
+    {
+      id: "VULN-08",
+      title: "Missing security.txt Vulnerability Disclosure Policy",
+      severity: "Informational",
+      cvssScore: "0.0 (Informational — Best Practice)",
+      category: "Security Governance",
+      affectedAsset: "https://lab.samplecorp.local/.well-known/security.txt",
+      description: "No RFC 9116 `security.txt` file was present at `/.well-known/security.txt` to guide ethical researchers to a verified reporting channel.",
+      impact: "Good-faith security researchers may struggle to locate the proper contact address for responsible vulnerability disclosures.",
+      evidence: "GET /.well-known/security.txt HTTP/1.1\nHost: lab.samplecorp.local\n\nHTTP/1.1 404 Not Found",
+      remediation: "Publish a signed or maintained `/.well-known/security.txt` file containing your security contact email and expiration date.",
+      codeFix: "# public/.well-known/security.txt\nContact: mailto:xerot_c@zenxsecurity.in\nPreferred-Languages: en\nExpires: 2027-12-31T23:59:59.000Z"
     }
   ]
 };

@@ -22,27 +22,47 @@ const AVAILABLE_COMMANDS = [
   'clear',
 ];
 
+const INITIAL_BANNER: CommandOutput = {
+  command: 'zenx --version',
+  output: [
+    'ZenX Security Command Suite v2.4.0 (Linux/x86_64)',
+    'Legal Disclaimer: For use strictly on authorized target systems or educational lab environments.',
+    'Type "help" or click any quick command below to run simulated sandbox diagnostics.',
+  ],
+  type: 'info',
+};
+
+const QUICK_COMMANDS = [
+  'help',
+  'scan-demo',
+  'headers-check',
+  'tls-check',
+  'owasp',
+  'methodology',
+  'cve-lookup',
+  'status',
+  'whoami',
+  'clear',
+];
+
 export const InteractiveTerminal = () => {
   const [inputVal, setInputVal] = useState('');
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
-  const [history, setHistory] = useState<CommandOutput[]>([
-    {
-      command: 'zenx --version',
-      output: [
-        'ZenX Security Command Suite v2.4.0 (Linux/x86_64)',
-        'Legal Disclaimer: For use strictly on authorized target systems or educational lab environments.',
-        'Type "help" or click any quick command below to run diagnostics.',
-      ],
-      type: 'info',
-    },
-  ]);
+  const [history, setHistory] = useState<CommandOutput[]>([INITIAL_BANNER]);
 
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    if (screenRef.current) {
+      screenRef.current.scrollTop = screenRef.current.scrollHeight;
+    }
   }, [history]);
 
   const executeCommand = (rawCmd: string) => {
@@ -56,7 +76,7 @@ export const InteractiveTerminal = () => {
     let newEntry: CommandOutput;
 
     if (lower === 'clear') {
-      setHistory([]);
+      setHistory([INITIAL_BANNER]);
       setInputVal('');
       return;
     } else if (lower === 'help') {
@@ -99,14 +119,15 @@ export const InteractiveTerminal = () => {
       newEntry = {
         command: cmd,
         output: [
-          'GET / HTTP/1.1 -> Host: lab.zenxsecurity.local',
-          'Evaluating defensive HTTP headers:',
+          '[DEMO / SANDBOX] Simulated check — not a live scan of your domain.',
+          'Target: lab.zenxsecurity.local (Authorized Sandbox)',
+          'GET / HTTP/1.1 -> Sample defensive HTTP headers:',
           "  [✓] Content-Security-Policy: default-src 'self'; script-src 'nonce-xyz';",
           '  [✓] Strict-Transport-Security: max-age=63072000; includeSubDomains; preload',
           '  [✓] X-Frame-Options: DENY (Clickjacking protection active)',
           '  [✓] X-Content-Type-Options: nosniff',
           '  [✓] Referrer-Policy: strict-origin-when-cross-origin',
-          'Overall Header Posture: Grade A+ (Optimal Defense-in-Depth)',
+          '[DEMO] Example Hardened Posture: Grade A+ (Lab Illustration Only)',
         ],
         type: 'success',
       };
@@ -114,12 +135,13 @@ export const InteractiveTerminal = () => {
       newEntry = {
         command: cmd,
         output: [
-          '[+] Connecting to lab.zenxsecurity.local:443...',
+          '[DEMO / SANDBOX] Simulated TLS check — not a live scan of your domain.',
+          '[+] Target: lab.zenxsecurity.local:443 (Authorized Sandbox)',
           '  Protocol Support : TLS 1.3 (TLS 1.0/1.1/1.2 disabled)',
           '  Key Exchange     : X25519 (Forward Secrecy Verified)',
           '  Cipher Suite     : TLS_AES_256_GCM_SHA384',
           '  OCSP Stapling    : Enabled',
-          '[✓] Transport Security Grade: A+',
+          '[DEMO] Example Hardened Transport Grade: A+ (Lab Illustration Only)',
         ],
         type: 'success',
       };
@@ -245,7 +267,7 @@ export const InteractiveTerminal = () => {
           </span>
           <button
             type="button"
-            onClick={() => setHistory([])}
+            onClick={() => setHistory([INITIAL_BANNER])}
             className="text-[#929B9E] hover:text-[#F4F7F4] p-1 rounded hover:bg-[#1C2225] transition-colors"
             title="Clear Terminal"
             aria-label="Clear Terminal"
@@ -257,6 +279,7 @@ export const InteractiveTerminal = () => {
 
       {/* Terminal Screen Output */}
       <div
+        ref={screenRef}
         onClick={() => inputRef.current?.focus()}
         className="p-4 h-80 overflow-y-auto space-y-3 bg-[#080A0C]/95 text-[#F4F7F4] cursor-text"
       >
@@ -286,7 +309,6 @@ export const InteractiveTerminal = () => {
             </div>
           </div>
         ))}
-        <div ref={bottomRef} />
       </div>
 
       {/* Command Input Form */}
@@ -318,7 +340,7 @@ export const InteractiveTerminal = () => {
       <div className="px-4 py-2.5 bg-[#101418] border-t border-[#242B2E]/60 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#929B9E]">
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="text-[#5A6468]">Run:</span>
-          {['help', 'scan-demo', 'headers-check', 'tls-check', 'owasp', 'methodology'].map((quick) => (
+          {QUICK_COMMANDS.map((quick) => (
             <button
               key={quick}
               type="button"

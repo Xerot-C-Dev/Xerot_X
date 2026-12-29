@@ -23,20 +23,31 @@ export const metadata: Metadata = {
     'Security Research',
   ],
   authors: [{ name: 'ZenX Security Team' }],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://zenxsecurity.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://zenxsecurity.in'),
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icon-512.png', type: 'image/png', sizes: '512x512' },
+    ],
+    shortcut: ['/favicon.ico'],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://zenxsecurity.com',
+    url: 'https://zenxsecurity.in',
     siteName: 'ZenX Security',
     title: 'ZenX Security | Cybersecurity & Security Testing',
     description:
       'Find the Weakness. Fix It Before It Matters. Scoped penetration testing, web security, technical research, and cybersecurity education.',
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
+        url: '/icon-512.png',
+        width: 512,
+        height: 512,
         alt: 'ZenX Security - Secure. Test. Strengthen.',
       },
     ],

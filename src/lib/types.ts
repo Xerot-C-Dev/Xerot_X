@@ -27,6 +27,7 @@ export interface ProjectItem {
   summary: string;
   content: string;
   technologies: string[];
+  researchOutcomes?: string[];
   coverImage?: string;
   githubUrl?: string;
   demoUrl?: string;

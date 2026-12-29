@@ -151,6 +151,36 @@ export default function WebApplicationSecurityPage() {
         </div>
       </section>
 
+      {/* Dedicated Website Security & Hardening Section */}
+      <section id="website-hardening" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <div className="rounded-2xl bg-[#14191C] border border-[#242B2E] p-8 sm:p-10 space-y-6">
+          <div className="space-y-2">
+            <Badge variant="emerald">DEFENSIVE CONFIGURATION</Badge>
+            <h2 className="text-2xl sm:text-3xl font-heading font-bold text-[#F4F7F4]">
+              Website Security &amp; Hardening
+            </h2>
+            <p className="text-sm text-[#929B9E] max-w-3xl leading-relaxed">
+              Beyond testing, we help website owners harden live configurations, enforce modern HTTP security headers, tighten admin access controls, maintain software hygiene, and verify backup practices.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-[#929B9E]">
+            {[
+              'HTTP Security Headers (CSP, HSTS, X-Frame-Options, Referrer-Policy)',
+              'TLS 1.3 enforcement & secure cookie attributes (HttpOnly, SameSite, Secure)',
+              'Admin panel protection, MFA enforcement, and least-privilege access',
+              'Software, plugin, and dependency patching hygiene',
+              '3-2-1 backup verification and basic recovery readiness',
+              'Removing verbose server banners, debug endpoints, and source maps',
+            ].map((item) => (
+              <div key={item} className="flex items-start gap-2 p-3 rounded-lg bg-[#101418] border border-[#242B2E]">
+                <CheckCircle2 className="w-4 h-4 text-[#35D49A] flex-shrink-0 mt-0.5" />
+                <span className="text-[#F4F7F4]">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Box */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl bg-gradient-to-r from-[#14191C] to-[#101418] border border-[#242B2E] p-8 sm:p-12 text-center space-y-4">

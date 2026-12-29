@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Badge } from '@/components/Badge';
 import { AssessmentForm } from '@/components/AssessmentForm';
 import { Lock } from 'lucide-react';
@@ -41,7 +41,15 @@ export default function AssessmentPage({
 
         {/* The Assessment Scoping Form */}
         <div className="rounded-2xl bg-[#14191C] border border-[#242B2E] p-6 sm:p-10 shadow-panel">
-          <AssessmentForm initialService={searchParams?.service} />
+          <Suspense
+            fallback={
+              <div className="py-8 text-center text-xs font-mono text-[#929B9E]">
+                Loading assessment form...
+              </div>
+            }
+          >
+            <AssessmentForm initialService={searchParams?.service} />
+          </Suspense>
         </div>
       </div>
     </div>

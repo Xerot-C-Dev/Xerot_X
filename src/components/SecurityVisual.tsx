@@ -18,7 +18,7 @@ const FINDINGS: FindingItem[] = [
   {
     id: 'idor',
     title: 'IDOR in /api/v1/billing/export',
-    badge: 'HIGH 8.6',
+    badge: 'HIGH 7.7',
     variant: 'danger',
     summary: 'Missing authorization predicate on object identifier parameter.',
     vector: 'CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N',
@@ -246,7 +246,7 @@ export const SecurityVisual = () => {
 
                 <div className="flex items-center justify-between text-[10px] text-[#929B9E] border-t border-[#242B2E]/60 pt-2 z-10">
                   <span className="text-[#F4F7F4] truncate">{selectedNode.detail}</span>
-                  <span className="text-[#35D49A] shrink-0 ml-2">Zero Downtime</span>
+                  <span className="text-[#35D49A] shrink-0 ml-2">Low-Impact</span>
                 </div>
               </div>
             </div>

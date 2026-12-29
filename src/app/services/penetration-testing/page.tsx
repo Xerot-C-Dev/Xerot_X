@@ -164,6 +164,19 @@ export default function PenetrationTestingPage() {
         </div>
       </section>
 
+      {/* Dedicated Vulnerability Assessment Section */}
+      <section id="vulnerability-assessment" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <div className="rounded-2xl bg-[#14191C] border border-[#242B2E] p-8 sm:p-10 space-y-4">
+          <Badge variant="emerald">VULNERABILITY ASSESSMENT</Badge>
+          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-[#F4F7F4]">
+            Vulnerability Assessment &amp; Risk Prioritization
+          </h2>
+          <p className="text-sm text-[#929B9E] max-w-3xl leading-relaxed">
+            For teams needing structured visibility without full exploitation, ZenX Security performs scoped vulnerability assessments to identify known CVE exposures, configuration flaws, and hygiene gaps—prioritized by CVSS v3.1 severity and paired with practical remediation steps.
+          </p>
+        </div>
+      </section>
+
       {/* Deliverables & Call To Action */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-[#14191C] border border-[#242B2E] p-8 sm:p-12">

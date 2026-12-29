@@ -11,7 +11,7 @@ export const Footer = () => {
           <div className="flex items-center gap-2.5 text-[#929B9E]">
             <CheckCircle2 className="w-4 h-4 text-[#35D49A] flex-shrink-0" />
             <span>
-              <strong className="text-[#F4F7F4]">Legal &amp; Ethical Commitment:</strong> ZenX Security conducts assessments strictly under written authorization and explicit Rules of Engagement.
+              <strong className="text-[#F4F7F4]">Legal &amp; Ethical Commitment:</strong> ZenX Security conducts assessments strictly under explicit legal ownership or verified written authorization and signed Rules of Engagement.
             </span>
           </div>
           <div className="flex items-center gap-3 font-mono text-[11px] text-[#929B9E] whitespace-nowrap">
@@ -66,12 +66,12 @@ export const Footer = () => {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link href="/services/penetration-testing" className="hover:text-[#B7FF3C] transition-colors">
-                  Penetration Testing
+                  Comprehensive Penetration Testing
                 </Link>
               </li>
               <li>
                 <Link href="/services/web-application-security" className="hover:text-[#B7FF3C] transition-colors">
-                  Web Application Security
+                  Web Application Penetration Testing
                 </Link>
               </li>
               <li>
@@ -81,12 +81,12 @@ export const Footer = () => {
               </li>
               <li>
                 <Link href="/services/security-consulting" className="hover:text-[#B7FF3C] transition-colors">
-                  Security Consulting &amp; Roadmap
+                  Security Consulting &amp; Advisory
                 </Link>
               </li>
               <li>
                 <Link href="/services/it-support" className="hover:text-[#B7FF3C] transition-colors">
-                  IT Support &amp; Hardening
+                  IT Support &amp; Technical Services
                 </Link>
               </li>
               <li className="pt-1">
@@ -160,16 +160,6 @@ export const Footer = () => {
                   className="hover:text-[#F4F7F4] inline-flex items-center gap-1 transition-colors"
                 >
                   LinkedIn <ArrowUpRight className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/zenx-security"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#F4F7F4] inline-flex items-center gap-1 transition-colors"
-                >
-                  GitHub <ArrowUpRight className="w-3 h-3" />
                 </a>
               </li>
             </ul>

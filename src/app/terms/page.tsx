@@ -29,10 +29,10 @@ export default function TermsPage() {
 
         <section className="space-y-3 p-4 rounded-xl bg-[#14191C] border border-[#B7FF3C]/30 text-xs">
           <h2 className="text-sm font-heading font-bold text-[#B7FF3C] uppercase">
-            2. Mandatory Authorization for Security Testing
+            2. Mandatory Authorization for Security Testing &amp; Technical Work
           </h2>
           <p className="text-[#F4F7F4] leading-relaxed">
-            ZenX Security performs offensive security evaluations, penetration testing, and exposure analysis strictly on systems, web applications, and network infrastructure for which the client has explicit legal ownership or verified written authorization. ZenX Security strictly refuses and refrains from assessing third-party systems without demonstrable authorization.
+            ZenX Security performs offensive security evaluations, penetration testing, exposure analysis, remote technical assistance, workstation troubleshooting, and website/DNS/hosting maintenance strictly on systems, devices, web applications, and network infrastructure for which the client has explicit legal ownership or verified written authorization. ZenX Security strictly refuses and refrains from accessing or modifying third-party systems without demonstrable authorization.
           </p>
         </section>
 

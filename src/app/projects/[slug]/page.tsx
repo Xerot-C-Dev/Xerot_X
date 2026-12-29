@@ -116,9 +116,15 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
             Key Research Outcomes:
           </div>
           <ul className="space-y-1.5 text-[#929B9E] list-disc list-inside">
-            <li>Zero operational downtime protocols tested and validated.</li>
-            <li>Identified false-positive suppression rules for vulnerability scanner tuning.</li>
-            <li>Authored repeatable code patches and baseline configurations.</li>
+            {(project.researchOutcomes && project.researchOutcomes.length > 0
+              ? project.researchOutcomes
+              : [
+                  `Documented controlled laboratory methodology for ${project.category}.`,
+                  `Evaluated tooling and baseline defenses using ${project.technologies.slice(0, 3).join(', ')}.`,
+                ]
+            ).map((outcome, idx) => (
+              <li key={idx}>{outcome}</li>
+            ))}
           </ul>
         </div>
       </div>

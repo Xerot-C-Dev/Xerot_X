@@ -14,12 +14,38 @@ export const ReportViewer = () => {
   };
 
   const handleCopyEvidence = async (id: string, text: string) => {
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(text);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 1800);
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
     } catch {
-      // Clipboard API unavailable
+      copied = false;
+    }
+
+    if (!copied) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 2000);
     }
   };
 
@@ -28,7 +54,7 @@ export const ReportViewer = () => {
       ? sampleReportData.findings
       : sampleReportData.findings.filter((f) => f.severity === severityFilter);
 
-  const severities = ['All', 'Critical', 'High', 'Medium'];
+  const severities = ['All', 'Critical', 'High', 'Medium', 'Low', 'Informational'];
 
   return (
     <div className="space-y-6">
@@ -167,7 +193,13 @@ export const ReportViewer = () => {
                   </div>
                   <Badge
                     variant={
-                      vuln.severity === 'Critical' || vuln.severity === 'High' ? 'danger' : 'lime'
+                      vuln.severity === 'Critical' || vuln.severity === 'High'
+                        ? 'danger'
+                        : vuln.severity === 'Medium'
+                        ? 'lime'
+                        : vuln.severity === 'Low'
+                        ? 'emerald'
+                        : 'neutral'
                     }
                   >
                     {vuln.severity} ({vuln.cvssScore.split(' ')[0]})
@@ -223,12 +255,22 @@ export const ReportViewer = () => {
                   </pre>
                 </div>
 
-                <div className="text-xs space-y-1 p-3.5 rounded-lg bg-[#101418] border border-[#35D49A]/30 print:bg-green-50 print:border-green-200">
+                <div className="text-xs space-y-2 p-3.5 rounded-lg bg-[#101418] border border-[#35D49A]/30 print:bg-green-50 print:border-green-200">
                   <span className="text-[#35D49A] print:text-green-800 font-mono uppercase font-semibold flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Recommended Remediation:
                   </span>
-                  <p className="text-[#F4F7F4] print:text-gray-800 leading-relaxed mt-1">{vuln.remediation}</p>
+                  <p className="text-[#F4F7F4] print:text-gray-800 leading-relaxed">{vuln.remediation}</p>
+                  {'codeFix' in vuln && vuln.codeFix && (
+                    <div className="pt-2 space-y-1">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#929B9E] print:text-gray-600">
+                        Developer Code Fix:
+                      </span>
+                      <pre className="p-3 rounded-lg bg-[#080A0C] border border-[#242B2E] text-[11px] text-[#B7FF3C] overflow-x-auto print:bg-gray-100 print:text-black print:border-gray-300">
+                        {vuln.codeFix}
+                      </pre>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

@@ -89,7 +89,6 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ customMessage })
             setHasDismissed(false);
             setIsOpen((prev) => !prev);
           }}
-          onMouseEnter={() => !hasDismissed && setIsOpen(true)}
           className="flex items-center justify-center w-14 h-14 rounded-full bg-[#14191C] border border-[#35D49A]/40 text-[#35D49A] shadow-lg shadow-black/70 hover:scale-105 hover:border-[#35D49A] hover:shadow-[0_0_24px_rgba(53,212,154,0.35)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D49A]"
           aria-label="Chat with ZenX Security on WhatsApp"
           aria-expanded={isOpen}

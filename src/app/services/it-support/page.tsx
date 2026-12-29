@@ -49,7 +49,7 @@ export default function ITSupportPage() {
         <div className="p-4 rounded-xl bg-[#14191C] border border-[#242B2E] flex items-center gap-3 text-xs text-[#929B9E]">
           <Settings className="w-5 h-5 text-[#35D49A] flex-shrink-0" />
           <div>
-            <strong className="text-[#F4F7F4]">Professional Service Guarantee:</strong> We troubleshoot and optimize your devices using safe, industry-standard practices. We do not make exaggerated or fabricated claims of guaranteed performance gains or miracle fixes.
+            <strong className="text-[#F4F7F4]">Professional Service &amp; Authorization Notice:</strong> All IT support—including remote screen-share assistance, workstation setup, and website, DNS, SSL, or hosting changes—requires explicit legal ownership or verified written authorization from the system owner. We troubleshoot and optimize your devices using safe, industry-standard practices and do not make exaggerated or fabricated claims of guaranteed performance gains or miracle fixes.
           </div>
         </div>
       </section>
