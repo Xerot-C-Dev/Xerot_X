@@ -85,7 +85,7 @@ CREATE TABLE IF NOT EXISTS settings (
   business_name TEXT NOT NULL DEFAULT 'ZenX Security',
   tagline TEXT NOT NULL DEFAULT 'Secure. Test. Strengthen.',
   business_email TEXT NOT NULL DEFAULT 'xerot_c@zenxsecurity.in',
-  whatsapp_number TEXT NOT NULL DEFAULT '+919876543210',
+  whatsapp_number TEXT NOT NULL DEFAULT '+917889233645',
   whatsapp_prefill TEXT NOT NULL DEFAULT 'Hello ZenX Security, I am interested in learning more about your security services.',
   linkedin_url TEXT DEFAULT 'https://linkedin.com/company/zenx-security',
   github_url TEXT DEFAULT 'https://github.com/zenx-security',

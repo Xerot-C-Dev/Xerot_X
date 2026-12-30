@@ -4,7 +4,7 @@ export const defaultSettings: SiteSettings = {
   businessName: "ZenX Security",
   tagline: "Secure. Test. Strengthen.",
   businessEmail: "xerot_c@zenxsecurity.in",
-  whatsappNumber: "+919876543210", // Configurable in admin
+  whatsappNumber: "+917889233645", // Configurable in admin
   whatsappPrefill: "Hello ZenX Security, I am interested in learning more about your security services.",
   linkedinUrl: "https://linkedin.com/company/zenx-security",
   githubUrl: "https://github.com/zenx-security",

@@ -763,11 +763,11 @@ export default function AdminPage() {
                 type="text"
                 value={settings.whatsappNumber}
                 onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
-                placeholder="+919876543210"
+                placeholder="+917889233645"
                 className="w-full px-3 py-2 rounded bg-[#101418] border border-[#242B2E] text-sm text-[#F4F7F4] focus:border-[#B7FF3C] focus:outline-none font-mono"
               />
               <p className="text-[11px] text-[#5A6468] mt-1">
-                Include country code without spaces (e.g. +919876543210).
+                Include country code without spaces (e.g. +917889233645).
               </p>
             </div>
 
