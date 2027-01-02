@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { dbStore } from '@/lib/storage';
 import { Badge } from '@/components/Badge';
-import { ArrowLeft, Clock, Calendar, User, Share2, ArrowRight } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, User } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
 
 interface BlogPostPageProps {
   params: {
@@ -21,11 +23,15 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 }
 
 export default function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = dbStore.getBlogPostBySlug(params.slug);
+  const decodedSlug = decodeURIComponent(params.slug || '').trim().toLowerCase();
+  const post = dbStore.getBlogPostBySlug(decodedSlug) || dbStore.getBlogPostBySlug(params.slug);
 
   if (!post) {
     notFound();
   }
+
+  const safeTags = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
+  const safeContent = typeof post.content === 'string' ? post.content : '';
 
   // Find 2 related posts
   const allPosts = dbStore.getBlogPosts();
@@ -73,8 +79,8 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             <User className="w-3.5 h-3.5 text-[#35D49A]" />
             <span>Author: <strong className="text-[#F4F7F4]">{post.author}</strong></span>
           </div>
-          <div className="flex items-center gap-2">
-            {post.tags.map((t) => (
+          <div className="flex items-center gap-2 flex-wrap">
+            {safeTags.map((t) => (
               <span key={t} className="text-[#929B9E]">#{t}</span>
             ))}
           </div>
@@ -83,7 +89,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
       {/* Article Markdown / Prose Content */}
       <div className="prose prose-invert max-w-none text-[#F4F7F4] space-y-6 text-sm sm:text-base leading-relaxed">
-        {post.content.split('\n\n').map((paragraph, idx) => {
+        {safeContent.split(/\r?\n\r?\n/).filter((p) => p.trim()).map((paragraph, idx) => {
           if (paragraph.startsWith('### ')) {
             return (
               <h3 key={idx} className="text-xl font-heading font-bold text-[#F4F7F4] pt-4">

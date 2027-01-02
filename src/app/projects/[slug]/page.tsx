@@ -5,6 +5,8 @@ import { dbStore } from '@/lib/storage';
 import { Badge } from '@/components/Badge';
 import { ArrowLeft, Github, Calendar, AlertTriangle, CheckCircle2, Shield } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+
 interface ProjectDetailPageProps {
   params: {
     slug: string;

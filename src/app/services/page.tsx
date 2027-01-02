@@ -33,6 +33,26 @@ export default function ServicesPage() {
           </p>
         </div>
 
+        {/* Flagship Service Spotlight */}
+        <div className="rounded-2xl bg-gradient-to-r from-[#14191C] via-[#101418] to-[#14191C] border border-[#35D49A]/40 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <Badge variant="emerald" dot>FLAGSHIP SERVICE</Badge>
+            <h2 className="text-2xl font-heading font-bold text-[#F4F7F4]">
+              Web Application Security Assessment
+            </h2>
+            <p className="text-xs sm:text-sm text-[#929B9E] leading-relaxed">
+              Our structured, authorized assessment for one web application, staging environment, up to two user roles, 8–10 workflows, and up to 10 agreed API endpoints. Estimated delivery: 5–7 working days.
+            </p>
+          </div>
+          <Link
+            href="/services/web-application-security-assessment"
+            className="btn-primary text-xs py-3 px-6 font-mono uppercase font-bold whitespace-nowrap self-start lg:self-center"
+          >
+            View Flagship Service
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
         {/* Services List Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {servicesData.map((service) => {

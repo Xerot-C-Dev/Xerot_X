@@ -65,6 +65,11 @@ export const Footer = () => {
             </h3>
             <ul className="space-y-2.5 text-xs">
               <li>
+                <Link href="/services/web-application-security-assessment" className="text-[#35D49A] hover:text-[#B7FF3C] transition-colors font-medium">
+                  Web App Security Assessment
+                </Link>
+              </li>
+              <li>
                 <Link href="/services/penetration-testing" className="hover:text-[#B7FF3C] transition-colors">
                   Comprehensive Penetration Testing
                 </Link>

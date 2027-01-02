@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { dbStore } from '@/lib/storage';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { checkRateLimit, getClientIp, isValidEmail, sanitizeText } from '@/lib/security';
+import { sendEmailNotification } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
@@ -78,8 +79,25 @@ export async function POST(request: Request) {
       enquiryRecord = dbStore.addEnquiry({ name, email, phone, company, service, budget, message });
     }
 
+    const emailResult = await sendEmailNotification({
+      subject: `[ZenX Enquiry] ${service} — ${name}`,
+      heading: 'New Contact Enquiry Received',
+      replyTo: email,
+      fields: [
+        { label: 'Name', value: name },
+        { label: 'Email', value: email },
+        { label: 'Phone / WhatsApp', value: phone || 'Not provided' },
+        { label: 'Organization', value: company || 'Not provided' },
+        { label: 'Service Required', value: service },
+        { label: 'Estimated Budget', value: budget || 'Not provided' },
+      ],
+      bodyLabel: 'Message / Technical Scope',
+      bodyText: message,
+    });
+
     return NextResponse.json({
       success: true,
+      emailSent: emailResult.sent,
       message:
         'Thank you for reaching out. The ZenX Security team has received your enquiry and will respond within 24 business hours.',
       enquiry: enquiryRecord,

@@ -97,7 +97,7 @@ export const AssessmentForm: React.FC<AssessmentFormProps> = ({ initialService }
   const [unmatchedServiceNotice, setUnmatchedServiceNotice] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [successData, setSuccessData] = useState<{ success: boolean; message: string } | null>(null);
+  const [successData, setSuccessData] = useState<{ success: boolean; message: string; emailSent?: boolean } | null>(null);
 
   // Keep Assessment Type synced with URL query string (including browser Back/Forward)
   useEffect(() => {
@@ -224,6 +224,7 @@ export const AssessmentForm: React.FC<AssessmentFormProps> = ({ initialService }
       setSuccessData({
         success: true,
         message: data.message,
+        emailSent: Boolean(data?.emailSent),
       });
     } catch (err: unknown) {
       const message =
@@ -261,7 +262,31 @@ export const AssessmentForm: React.FC<AssessmentFormProps> = ({ initialService }
           </ol>
         </div>
 
-        <div className="pt-2">
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          {!successData.emailSent && (
+            <a
+              href={`mailto:xerot_c@zenxsecurity.in?subject=${encodeURIComponent(
+                `[ZenX Assessment] ${formData.assessmentType} — ${formData.company.trim()}`
+              )}&body=${encodeURIComponent(
+                [
+                  `Name: ${formData.name.trim()}`,
+                  `Organization: ${formData.company.trim()}`,
+                  `Business Email: ${formData.email.trim()}`,
+                  `In-Scope Domains: ${formData.domain.trim()}`,
+                  `Assessment Type: ${formData.assessmentType}`,
+                  `Timeline: ${formData.timeline}`,
+                  `Budget: ${formData.budget || 'Not specified'}`,
+                  `Authorization Confirmed: Yes`,
+                  '',
+                  'Scope Description:',
+                  formData.scope.trim(),
+                ].join('\n')
+              )}`}
+              className="btn-primary text-xs py-2.5 px-5 font-mono uppercase font-bold"
+            >
+              Send Copy via Email App
+            </a>
+          )}
           <button
             type="button"
             onClick={() => {

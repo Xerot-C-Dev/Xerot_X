@@ -79,6 +79,7 @@ export const ContactForm = () => {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [success, setSuccess] = useState(false);
+  const [emailSent, setEmailSent] = useState<boolean | null>(null);
 
   // Sync URL query params on mount and on Back/Forward navigation
   useEffect(() => {
@@ -172,6 +173,7 @@ export const ContactForm = () => {
         throw new Error(data.error || 'Failed to submit enquiry.');
       }
 
+      setEmailSent(Boolean(data?.emailSent));
       setSuccess(true);
     } catch (err: unknown) {
       const message =
@@ -183,38 +185,69 @@ export const ContactForm = () => {
   };
 
   if (success) {
+    const mailtoHref = `mailto:xerot_c@zenxsecurity.in?subject=${encodeURIComponent(
+      `[ZenX Enquiry] ${formData.service} — ${formData.name.trim()}`
+    )}&body=${encodeURIComponent(
+      [
+        `Name: ${formData.name.trim()}`,
+        `Organization: ${formData.company.trim() || 'Not provided'}`,
+        `Email: ${formData.email.trim()}`,
+        `Phone / WhatsApp: ${formData.phone.trim() || 'Not provided'}`,
+        `Service Required: ${formData.service}`,
+        `Estimated Budget: ${formData.budget || 'Not provided'}`,
+        '',
+        'Message / Technical Scope:',
+        formData.message.trim(),
+      ].join('\n')
+    )}`;
+
     return (
       <div className="rounded-xl bg-[#14191C] border border-[#35D49A]/40 p-8 text-center space-y-4 shadow-panel animate-fade-in">
         <div className="w-14 h-14 mx-auto rounded-full bg-[#35D49A]/10 border border-[#35D49A] flex items-center justify-center">
           <CheckCircle2 className="w-7 h-7 text-[#35D49A]" />
         </div>
         <h3 className="font-heading text-xl font-bold text-[#F4F7F4]">
-          Message Sent Successfully
+          {emailSent ? 'Enquiry Sent Successfully' : 'Enquiry Logged — Please Confirm via Email'}
         </h3>
         <p className="text-xs text-[#929B9E] max-w-sm mx-auto leading-relaxed">
-          Thank you for reaching out to ZenX Security. Our engineering team has received your details and will follow up directly at{' '}
-          <span className="text-[#35D49A] font-mono">{formData.email.trim()}</span> within 24 business hours.
+          {emailSent ? (
+            <>
+              Thank you for reaching out to ZenX Security. Our engineering team has received your details and will follow up directly at{' '}
+              <span className="text-[#35D49A] font-mono">{formData.email.trim()}</span> within 24 business hours.
+            </>
+          ) : (
+            <>
+              Your enquiry was logged in our console, but automatic email delivery is not active yet. Click below to send your pre-filled enquiry directly to{' '}
+              <span className="text-[#B7FF3C] font-mono">xerot_c@zenxsecurity.in</span> from your email app.
+            </>
+          )}
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSuccess(false);
-            setFieldErrors({});
-            setFormData({
-              name: '',
-              company: '',
-              email: '',
-              phone: '',
-              service: '',
-              budget: '',
-              message: '',
-              consent: false,
-            });
-          }}
-          className="btn-secondary text-xs"
-        >
-          Send Another Message
-        </button>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+          <a href={mailtoHref} className="btn-primary text-xs py-2.5 px-5 font-mono uppercase font-bold">
+            Open in Email App
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setSuccess(false);
+              setEmailSent(null);
+              setFieldErrors({});
+              setFormData({
+                name: '',
+                company: '',
+                email: '',
+                phone: '',
+                service: '',
+                budget: '',
+                message: '',
+                consent: false,
+              });
+            }}
+            className="btn-secondary text-xs"
+          >
+            Send Another Message
+          </button>
+        </div>
       </div>
     );
   }

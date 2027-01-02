@@ -76,6 +76,12 @@ export const Navbar = () => {
           icon: Layers,
         },
         {
+          name: 'Web Application Security Assessment',
+          href: '/services/web-application-security-assessment',
+          desc: 'Flagship scoped web app & API assessment',
+          icon: Globe,
+        },
+        {
           name: 'Comprehensive Penetration Testing',
           href: '/services/penetration-testing',
           desc: 'Scoped offensive security assessments',

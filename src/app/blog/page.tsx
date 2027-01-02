@@ -32,7 +32,7 @@ function BlogListingContent() {
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
 
   useEffect(() => {
-    fetch('/api/admin/blog')
+    fetch('/api/admin/blog', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (data?.posts && Array.isArray(data.posts)) {

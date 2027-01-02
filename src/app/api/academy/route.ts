@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { dbStore } from '@/lib/storage';
 import { checkRateLimit, getClientIp, isValidEmail, sanitizeText } from '@/lib/security';
+import { sendEmailNotification } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
@@ -50,8 +51,24 @@ export async function POST(request: Request) {
         `Enrolling in course: ${courseTitle}. Technical background: ${background || 'Not specified'}.`,
     });
 
+    const emailResult = await sendEmailNotification({
+      subject: `[Zen Academy] Enrollment Interest — ${courseTitle}`,
+      heading: 'New Zen Academy Course Registration',
+      replyTo: email,
+      fields: [
+        { label: 'Name', value: name },
+        { label: 'Email', value: email },
+        { label: 'Phone', value: phone || 'Not provided' },
+        { label: 'Course', value: courseTitle },
+        { label: 'Background', value: background || 'Not specified' },
+      ],
+      bodyLabel: 'Learning Goals / Notes',
+      bodyText: message || `Enrolling in course: ${courseTitle}.`,
+    });
+
     return NextResponse.json({
       success: true,
+      emailSent: emailResult.sent,
       message: `Enrolment request for ${courseTitle} received! Our academy coordinator will email you the batch schedule and onboarding details.`,
       enquiry,
     });

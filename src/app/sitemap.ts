@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services',
     '/services/penetration-testing',
     '/services/web-application-security',
+    '/services/web-application-security-assessment',
     '/services/network-security',
     '/services/security-consulting',
     '/services/it-support',

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { dbStore } from '@/lib/storage';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { checkRateLimit, getClientIp, isValidEmail, sanitizeText } from '@/lib/security';
+import { sendEmailNotification } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
@@ -108,8 +109,27 @@ export async function POST(request: Request) {
       });
     }
 
+    const emailResult = await sendEmailNotification({
+      subject: `[ZenX Assessment] ${assessmentType} — ${company} (${domain})`,
+      heading: 'New Security Assessment Scoping Request',
+      replyTo: email,
+      fields: [
+        { label: 'Name', value: name },
+        { label: 'Organization', value: company },
+        { label: 'Business Email', value: email },
+        { label: 'In-Scope Domains', value: domain },
+        { label: 'Assessment Type', value: assessmentType },
+        { label: 'Timeline', value: timeline },
+        { label: 'Budget Range', value: budget || 'Not provided' },
+        { label: 'Auth Confirmed', value: 'Yes — Owner / Verified Written Authorization' },
+      ],
+      bodyLabel: 'Detailed Scope & Notes',
+      bodyText: [scope, notes ? `\nAdditional Notes:\n${notes}` : ''].join('\n'),
+    });
+
     return NextResponse.json({
       success: true,
+      emailSent: emailResult.sent,
       message:
         'Assessment scoping request logged successfully. A ZenX security consultant will review your scope and provide a formal Mutual Non-Disclosure Agreement (NDA) and Rules of Engagement (RoE) proposal.',
       request: assessmentRecord,
